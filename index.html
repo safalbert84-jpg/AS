@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16191C">
+<meta name="color-scheme" content="light">
+<title>План 90 дней — Альберт Сафиуллин</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="План 90 дней">
+<style>
+:root{--bg:#F1EFE8;--paper:#FBFAF6;--ink:#16191C;--body:#26313A;--muted:#5A666D;--line:#D8D3C7;--yellow:#F5B800;--yellow-d:#C99600;--dark:#16191C;--dark2:#242A2E;--green:#206B4B;--blue:#1B5D78;--red:#8E3E25;--font:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--head:'Bahnschrift','Arial Narrow','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit}
+button{-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:30;background:var(--dark);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--paper);min-width:0}
+.brand-mark{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--yellow);color:var(--dark);font:700 22px/1 var(--head);flex:0 0 auto}
+.brand b{display:block;font:700 17px/1.15 var(--head);letter-spacing:.01em;text-transform:uppercase}
+.brand small{display:block;font-size:11px;color:#AEB9BE;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:64vw}
+.progress-pill{flex:0 0 auto;border:1px solid #4D585D;border-radius:999px;padding:5px 11px;font:600 12px/1 var(--font);color:#DDE3E5;letter-spacing:.02em}
+.progress-pill b{color:var(--yellow)}
+.global-progress{position:sticky;top:59px;z-index:29;height:4px;background:#30393D}
+.global-progress i{display:block;height:100%;width:0;background:var(--yellow);transition:width .25s ease}
+main{max-width:760px;margin:0 auto;padding:18px 16px calc(92px + env(safe-area-inset-bottom))}
+.view[hidden]{display:none}
+.kicker{font:700 11px/1.2 var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h1,h2,h3,p{margin-top:0}
+h1{font:700 clamp(36px,10vw,58px)/.98 var(--head);letter-spacing:-.01em;color:var(--ink);margin:0 0 8px;text-transform:uppercase}
+.sub{font-size:16px;color:var(--body);margin:0 0 18px}
+.small{font-size:12.5px;color:var(--muted)}
+.tiny{font-size:12px;line-height:1.4;color:var(--muted)}
+.view-head{margin:6px 0 18px}
+.view-head h2{font:700 clamp(30px,8vw,44px)/.98 var(--head);text-transform:uppercase;color:var(--ink);letter-spacing:-.01em;margin:0 0 6px}
+.view-head p{margin:0;color:var(--body);font-size:15px}
+.next-card{position:relative;background:var(--dark);color:var(--paper);padding:22px 20px 18px 24px;margin:0 0 26px;border-left:5px solid var(--yellow);overflow:hidden}
+.next-card:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#20262A 1px,transparent 1px),linear-gradient(90deg,#20262A 1px,transparent 1px);background-size:34px 34px;opacity:.6;pointer-events:none}
+.next-card>*{position:relative}
+.next-top{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:10px;font:600 11px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:#9DA9AE}
+.next-top .from{color:var(--yellow)}
+.next-card h2{font:700 clamp(26px,7vw,38px)/1.03 var(--head);text-transform:none;color:var(--paper);margin:0 0 10px}
+.next-card .next-action{color:#D5DBDE;margin-bottom:12px;font-size:15.5px}
+.next-result{color:#B7C2C7;font-size:13.5px;border-top:1px solid #3D474D;padding-top:10px;margin-top:4px}
+.next-hint{font-size:13.5px;color:#CBD4D8;background:#222A2E;border-left:3px solid var(--yellow);padding:9px 11px;margin:10px 0 0}
+.next-hint b{color:var(--yellow);font-weight:600}
+.next-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:10px 17px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;font-size:14.5px;line-height:1.15;cursor:pointer;border-radius:2px;text-align:center;text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn-solid{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.btn-dark{background:var(--dark);border-color:var(--dark);color:var(--paper)}
+.btn-ghost{border-color:#566368;color:var(--paper)}
+.next-card .btn-solid{border-color:var(--yellow)}
+.linkbtn{background:none;border:none;padding:4px 0;min-height:36px;color:var(--blue);font-weight:600;font-size:13.5px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid #435056;background:#20272A;color:#E8EDEF;border-radius:999px;padding:7px 11px;font-size:12.5px;cursor:pointer;min-height:36px}
+.chip:hover{border-color:var(--yellow)}
+.week-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:26px 0 10px;border-top:2px solid var(--ink);padding-top:12px}
+.week-title-row h2{font:700 22px/1.05 var(--head);text-transform:uppercase;margin:0;color:var(--ink)}
+.week-title-row span{font-size:12.5px;color:var(--muted);text-align:right}
+.section-note{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+.task{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--line);padding:13px 14px 12px 12px;margin:0 0 11px;display:grid;grid-template-columns:30px 1fr;column-gap:8px}
+.task.urgent{border-left-color:var(--yellow)}
+.task.done{opacity:.62;border-left-color:#A7B1B4}
+.task-check{width:24px;height:24px;margin:2px 0 0 2px;accent-color:var(--yellow-d);cursor:pointer}
+.task .body{min-width:0}
+.task-title{font:600 16px/1.25 var(--font);color:var(--ink);display:block;margin:1px 0 2px;cursor:pointer}
+.task.done .task-title{text-decoration:line-through;text-decoration-thickness:1px}
+.task-meta{font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+.task-text{font-size:14px;line-height:1.42;margin:7px 0 0;color:var(--body)}
+.task-hint{font-size:13.5px;line-height:1.4;margin:8px 0 0;padding:8px 10px;background:#FFF3C9;border-left:3px solid var(--yellow);color:#3C3A32}
+.task-result{font-size:12.5px;color:var(--muted);margin:7px 0 0}
+.task-result b{font-weight:600;color:#3B474E}
+.task .chips{margin-top:5px}
+.task .chip{border-color:#B7B2A6;background:#F1EFE8;color:var(--ink)}
+details.week{border:1px solid var(--line);background:var(--paper);margin:0 0 10px}
+details.week>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:88px minmax(0,1fr) 24px;gap:11px;align-items:center;padding:14px 12px 14px 14px;min-height:62px}
+details.week>summary::-webkit-details-marker{display:none}
+.wk-toggle{font-size:24px;line-height:1;color:var(--yellow-d);text-align:center;align-self:start;margin-top:-2px}
+details.week[open] .wk-toggle{font-size:26px}
+.wk-num{font:700 16px/1.08 var(--head);text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.wk-range{font-size:11.5px;line-height:1.32;color:var(--muted);display:block;margin-top:4px}
+.wk-focus{font-size:14.5px;line-height:1.28;color:var(--body);font-weight:600}
+.wk-count{font:600 12px/1 var(--font);color:var(--muted);display:inline-block;background:#EFEDE4;padding:4px 8px;border-radius:999px;margin-top:6px}
+details.week[open]>summary{border-bottom:1px solid var(--line);background:#F7F5EF}
+.week-body{padding:13px 12px 3px}
+.week-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin:0 0 11px}
+.card{background:var(--paper);border:1px solid var(--line);padding:16px 15px;margin:0 0 13px}
+.post-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tag{font:600 10.5px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:#EFEDE4;padding:5px 8px;border-radius:999px}
+.tag.y{background:var(--yellow)}
+.post-card h3{font:700 23px/1.08 var(--head);text-transform:uppercase;color:var(--ink);margin:0 0 9px}
+.pub-check{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink);min-height:38px;cursor:pointer}
+.pub-check input{width:22px;height:22px;accent-color:var(--green)}
+.pub-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 15px;align-items:center;margin:4px 0 9px}
+.pre-note{font-size:13.5px;line-height:1.42;background:#FFF3C9;border-left:3px solid var(--yellow);padding:9px 11px;margin:8px 0 11px}
+.post-actions{display:flex;flex-wrap:wrap;gap:9px;margin:5px 0 10px}
+.post-actions .btn{min-height:42px;font-size:13.5px;padding:8px 13px}
+details.post-text,details.help,details.tpl,details.screen-help{border-top:1px solid var(--line);padding:0}
+details.post-text>summary,details.help>summary,details.tpl>summary,details.screen-help>summary{list-style:none;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);padding:12px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.post-text>summary::-webkit-details-marker,details.help>summary::-webkit-details-marker,details.tpl>summary::-webkit-details-marker,details.screen-help>summary::-webkit-details-marker{display:none}
+details.post-text>summary:after,details.help>summary:after,details.tpl>summary:after,details.screen-help>summary:after{content:"+";color:var(--yellow-d);font-size:21px;line-height:1}
+details.post-text[open]>summary:after,details.help[open]>summary:after,details.tpl[open]>summary:after,details.screen-help[open]>summary:after{content:"−"}
+.post-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;color:var(--body);background:#F6F4ED;border:1px solid #E1DCCD;padding:13px 13px;margin:0 0 13px;max-height:62vh;overflow-y:auto}
+.copyline{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:12px}
+.installed-tip{font-size:12.5px;color:var(--muted)}
+.progress-block{background:var(--dark);color:var(--paper);padding:16px 15px;margin:0 0 14px}
+.pb-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:5px}
+.pb-row b{font:700 30px/1 var(--head);color:var(--yellow)}
+.pb-row span{font-size:12.5px;color:#B8C2C7}
+.pb-track{height:7px;background:#333D42;margin:8px 0 12px}
+.pb-track i{display:block;height:100%;background:var(--yellow)}
+.pb-small{display:flex;flex-wrap:wrap;gap:7px 16px;font-size:12px;color:#B8C2C7}
+.more-card{background:var(--paper);border:1px solid var(--line);padding:15px 14px;margin:0 0 12px}
+.more-card h3{font:700 19px/1.12 var(--head);text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+.more-card p{font-size:13.5px}
+.mini-head{margin:24px 0 10px}
+.mini-head h3{font:700 23px/1.1 var(--head);text-transform:uppercase;color:var(--ink);margin:0 0 5px}
+.mini-head p{margin:0;font-size:13px}
+.steps-list{margin:0 0 8px;padding-left:21px;font-size:13.8px;line-height:1.45}
+.steps-list li{margin-bottom:7px}
+.dash-list{margin:0;padding:0;list-style:none}
+.dash-list li{position:relative;padding-left:15px;margin-bottom:7px;font-size:13.8px;line-height:1.42}
+.dash-list li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:2px;background:var(--yellow-d)}
+.more-card .small{font-size:12.8px}
+.field{display:block;font-size:13px;color:var(--muted);margin:0 0 10px}
+.field input[type=date]{display:block;width:100%;min-height:46px;border:1px solid var(--line);background:#fff;padding:9px 11px;margin-top:5px;color:var(--ink);font-size:16px}
+.field textarea{display:block;width:100%;min-height:150px;border:1px solid var(--line);background:#fff;padding:10px 11px;margin-top:5px;color:var(--ink);font-size:16px;line-height:1.45;resize:vertical}
+.action-row{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 0}
+.action-row .btn{min-height:44px;font-size:13.5px;padding:8px 13px}
+details.tpl{border:1px solid var(--line);background:var(--paper);margin:0 0 8px}
+details.tpl>summary{padding:13px 14px;font-size:14px}
+details.tpl .tpl-inner{padding:0 14px 14px}
+.tpl-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.48;background:#F6F4ED;border-left:3px solid var(--yellow);padding:11px 12px;margin:0 0 10px}
+.help{border:1px solid var(--line);background:var(--paper);margin:0 0 10px;padding:0 14px}
+.help>summary{padding:14px 0;font-size:15px}
+.help-content{padding:0 0 14px;font-size:14px;line-height:1.48}
+.help-content p{margin:0 0 9px}
+.help-content code,.more-card code{font-family:Consolas,'Cascadia Mono',monospace;font-size:.9em;background:#EEECE4;padding:1px 4px;border-radius:2px;overflow-wrap:anywhere}
+.help-content a{color:var(--blue);overflow-wrap:anywhere}
+.rule-list{margin:0;padding:0;list-style:none;font-size:13.8px;line-height:1.42}
+.rule-list li{position:relative;padding-left:17px;margin-bottom:7px}
+.rule-list li:before{content:"□";position:absolute;left:0;top:-1px;color:var(--yellow-d);font-size:15px}
+.rule-note{background:#F7F5EF;padding:10px 11px;font-size:13.5px;line-height:1.42;margin:0 0 12px;border-left:3px solid var(--yellow)}
+.bottom-info{font-size:11.5px;color:var(--muted);line-height:1.45;padding:4px 2px 0}
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--dark);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #313B40;padding-bottom:env(safe-area-inset-bottom)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;color:#9CA9AF;text-decoration:none;font-size:11px;line-height:1;letter-spacing:.02em;padding:6px 2px 7px;border-top:3px solid transparent}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current=page]{color:var(--yellow);border-top-color:var(--yellow);background:#1F2529}
+.tab span{white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:60;max-width:calc(100vw - 32px);background:var(--ink);color:var(--paper);border-left:4px solid var(--yellow);padding:10px 15px;font-size:13.5px;line-height:1.35;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.empty-ok{background:#E8F1EB;border:1px solid #B8D2BF;padding:14px 15px;font-size:14px;color:#234733;margin-bottom:22px}
+@media(max-width:380px){main{padding-left:13px;padding-right:13px}.brand small{max-width:57vw}.next-card{padding:18px 15px 15px 18px}.task{padding-left:8px;padding-right:10px}details.week>summary{padding:12px;grid-template-columns:58px 1fr auto}}
+@media(min-width:710px){.topbar{padding-left:calc((100vw - 728px)/2);padding-right:calc((100vw - 728px)/2)}.tabbar{grid-template-columns:repeat(4,1fr)}.tabbar .tab{padding-left:calc((100vw - 728px)/8);padding-right:calc((100vw - 728px)/8)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#today" data-tab="today" aria-label="План 90 дней — на сегодня">
+    <span class="brand-mark">АС</span>
+    <span><b>План 90 дней</b><small>Альберт Сафиуллин · ЧПУ Fanuc</small></span>
+  </a>
+  <div class="progress-pill" id="headerProgress" aria-label="Прогресс по задачам">0/50</div>
+</header>
+<div class="global-progress" aria-hidden="true"><i id="globalProgress"></i></div>
+<main id="main">
+  <section class="view" id="view-today" aria-label="Сегодня"></section>
+  <section class="view" id="view-plan" aria-label="План" hidden></section>
+  <section class="view" id="view-content" aria-label="Контент" hidden></section>
+  <section class="view" id="view-more" aria-label="Ещё" hidden></section>
+</main>
+<nav class="tabbar" aria-label="Разделы">
+  <a class="tab" href="#today" data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.3 2.3 4.8-5"/></svg><span>Сегодня</span></a>
+  <a class="tab" href="#plan" data-tab="plan"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg><span>План</span></a>
+  <a class="tab" href="#content" data-tab="content"><svg viewBox="0 0 24 24"><path d="M7 3.5h8l3.5 3.5v13.5H7z"/><path d="M14.5 3.5V7.5h4M10 11.5h6M10 15h6M10 18.5h4"/></svg><span>Контент</span></a>
+  <a class="tab" href="#more" data-tab="more"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg><span>Ещё</span></a>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><div style="padding:20px">Для работы планировщика нужен JavaScript. Откройте файл в браузере телефона.</div></noscript>
+<script>
+const DATA = {"tasks":[{"id":1,"week":1,"block":"Упаковка","title":"Создать канал в MAX","text":"Завести канал в MAX «Альберт Сафиуллин | ЧПУ Fanuc». Ник: channel_albert_safiullin (проверить). Публичный — при наличии Цифрового ID; иначе начать с приватного и позже перевести в публичный.","result":"Канал существует, ник свободен и записан.","minutes":10,"hint":"Публичный канал требует Цифрового ID. Создавайте через веб или приложение на Android. Нет ID — начните с приватного канала по ссылке-приглашению.","postRefs":[]},{"id":2,"week":1,"block":"Упаковка","title":"Оформить аватар и описание","text":"Поставить аватар (avatar_512.png) и описание канала — шаблон «Ещё → Шаблоны → Описание канала MAX». В настройках включить комментарии.","result":"Канал оформлен, комментарии включены.","minutes":15,"hint":"Аватар — файл avatar_512.png из папки 02_Визуал. Обложку cover_max_1280x512.png загрузите, только если ваш клиент MAX её поддерживает.","postRefs":[]},{"id":3,"week":1,"block":"Упаковка","title":"Настроить профиль MAX и VK","text":"В профиле MAX поставить имя «Альберт Сафиуллин | ЧПУ Fanuc» и ссылку на канал в описание. В профиле VK — то же.","result":"Знакомые и коллеги видят, куда перейти.","minutes":5,"hint":"В MAX имя и описание профиля меняются в настройках профиля. В VK укажите то же имя и ссылку.","postRefs":[]},{"id":4,"week":1,"block":"Контент","title":"Опубликовать пост №1","text":"Опубликовать пост №1 «Кто я и о чём канал» и закрепить его (меню поста → «Закрепить»).","result":"Один пост, ссылка есть в описании профиля.","minutes":20,"hint":"Текст поста — во вкладке «Контент»: нажмите «Копировать текст». Публикация в закреп. Без ИИ-текста.","postRefs":[1]},{"id":5,"week":1,"block":"Помощь","title":"Ответить на 2 вопроса","text":"Ответить на 2 вопроса в профильном чате или на форуме. В профиле форума — подпись «Альберт Сафиуллин, наладка и диагностика ЧПУ Fanuc».","result":"Первый публичный след с фамилией.","minutes":15,"hint":"Отвечайте по существу. Ссылку на канал в первом ответе не вставляйте; подпись с фамилией — в профиле форума.","postRefs":[]},{"id":6,"week":2,"block":"Контент","title":"Опубликовать пост №2","text":"Опубликовать пост №2 «С чего начинаю диагностику: цепочка проверки» (отредактировать под себя).","result":"Первая полезная единица контента.","minutes":25,"hint":"Текст поста №2 — во вкладке «Контент»: нажмите «Копировать текст». Прочитайте строку «Перед публикацией» и адаптируйте текст под свой опыт.","postRefs":[2]},{"id":7,"week":2,"block":"Помощь","title":"Ответить на форуме","text":"Найти на форуме (Chipmaker или CCCP3D) свежую тему по Fanuc без ответа и дать один конкретный ответ. Ссылку на канал не вставлять.","result":"Один ответ с фамилией в профиле.","minutes":15,"hint":"Нужен зарегистрированный профиль на Chipmaker.ru или cccp3d.ru. Выберите тему, где вы реально понимаете суть; ответ — по делу, без ссылок на свой канал.","postRefs":[]},{"id":8,"week":2,"block":"Доказательства","title":"Внести 3 доказательства","text":"Записать в «Ещё → Заметка» три факта о своих навыках из рабочего опыта (без названий заказчиков).","result":"Три факта о себе, которые можно предъявить.","minutes":10,"hint":"Пишите не «знаю ладдер», а что именно умеете: «читаю ладдер Fanuc, ищу, где рвётся цепочка готовности». Для каждого факта — короткий пример.","postRefs":[]},{"id":9,"week":2,"block":"Контент","title":"Черновик поста №3","text":"Взять пост №3 во вкладке «Контент» за основу и переписать под свой реальный случай. Проверить факты и отредактировать.","result":"Черновик поста №3.","minutes":5,"hint":"Не нужен ИИ: вставьте один реальный эпизод из практики вместо общих слов. Обязательно прочитайте «Перед публикацией».","postRefs":[3]},{"id":10,"week":3,"block":"Контент","title":"Опубликовать пост №3","text":"Опубликовать пост №3 «Что читает наладчик в ладдере».","result":"Первый пост про редкий навык.","minutes":15,"hint":"Текст поста №3 — во вкладке «Контент»: нажмите «Копировать текст». Прочитайте строку «Перед публикацией» и адаптируйте текст под свой опыт.","postRefs":[3]},{"id":11,"week":3,"block":"Контент","title":"Опубликовать пост №4","text":"Опубликовать пост №4 «Зачем наладчику макросы».","result":"Пост про вторую сильную сторону.","minutes":15,"hint":"Текст поста №4 — во вкладке «Контент»: нажмите «Копировать текст». Прочитайте строку «Перед публикацией» и адаптируйте текст под свой опыт.","postRefs":[4]},{"id":12,"week":3,"block":"Упаковка","title":"Опубликовать сайт-визитку","text":"Опубликовать сайт-визитку: app.netlify.com/drop → перетащить папку 03_Сайт_визитка → открыть полученную ссылку с телефона. Проверить, что всё работает.","result":"Рабочая ссылка, которая открывается у других.","minutes":15,"hint":"Если с телефона неудобно — сделайте с компьютера, затем откройте готовую ссылку на телефоне и проверьте вёрстку.","postRefs":[]},{"id":13,"week":3,"block":"Помощь","title":"Ответить на 2 вопроса и упомянуть разбор","text":"Ответить на 2 вопроса в сообществах. Один раз упомянуть свой разбор: «я разбирал похожий случай, вот пост».","result":"2 ответа, 1 естественная ссылка.","minutes":15,"hint":"Найдите 2 вопроса в профильных сообществах (VK, MAX, форумы). Один раз можно дать ссылку: «я разбирал похожий случай, вот пост» — только если она действительно помогает.","postRefs":[]},{"id":14,"week":3,"block":"Доказательства","title":"Проверить, что можно публиковать","text":"Проверить, какие цифры из опыта можно опубликовать: что мерить, что нельзя разглашать. Добавить 2 строки.","result":"Пять проверенных фактов.","minutes":10,"hint":"Запишите в «Ещё → Заметка» два факта, которые можно подтвердить и которые не раскроют заказчика.","postRefs":[]},{"id":15,"week":4,"block":"Контент","title":"Опубликовать пост №5","text":"Опубликовать пост №5 «Пять параметров, которые я проверяю первыми» (только если реальные пункты совпадают с вашей практикой).","result":"Чек-лист, который сохраняют.","minutes":20,"hint":"Текст поста №5 — во вкладке «Контент»: нажмите «Копировать текст». Прочитайте строку «Перед публикацией» и адаптируйте текст под свой опыт.","postRefs":[5]},{"id":16,"week":4,"block":"Контент","title":"Опубликовать пост №6","text":"Опубликовать пост №6 «Почему перезагрузить — плохой совет» (короткий, суббота).","result":"Короткий пост-позиция.","minutes":15,"hint":"Текст поста №6 — во вкладке «Контент»: нажмите «Копировать текст». Прочитайте строку «Перед публикацией» и адаптируйте текст под свой опыт.","postRefs":[6]},{"id":17,"week":4,"block":"Доказательства","title":"Описать первый мини-кейс","text":"Описать первый мини-кейс по реальному эпизоду: симптом → проверка → причина → что помогло. Убрать идентификаторы.","result":"Один черновик кейса в заметках.","minutes":15,"hint":"Готовый черновик сохраните в «Ещё → Заметка». Формула: симптом → что проверили → причина → что помогло. Уберите имена заказчиков, заводов и узнаваемые детали.","postRefs":[]},{"id":18,"week":4,"block":"Помощь","title":"Написать 3 коллегам","text":"Написать короткое личное сообщение 3 коллегам, с кем есть рабочий контакт: рассказать о канале, попросить посмотреть один пост глазами коллеги. Без просьбы о рекламе.","result":"3 ответа, честная обратная связь.","minutes":15,"hint":"Шаблон — «Ещё → Шаблоны → Личное сообщение о канале — коллеге». Не просите рекламировать; просите честно оценить один пост.","postRefs":[]},{"id":19,"week":5,"block":"Упаковка","title":"Запросить отзыв","text":"Скопировать в «Ещё → Шаблоны → Запрос отзыва» и отправить одному бывшему коллеге или руководителю. Не «дай рекомендацию», а «ответь на 2 вопроса».","result":"Один конкретный отзыв или отказ.","minutes":10,"hint":"Шаблон — «Ещё → Шаблоны → Запрос отзыва — коллеге или руководителю». Просите факты: задача, действие, результат.","postRefs":[]},{"id":20,"week":5,"block":"Контент","title":"Опубликовать пост №7","text":"Опубликовать пост №7 «Разбор: почему станок теряет позицию» (переделать под свой реальный случай).","result":"Первый настоящий разбор.","minutes":20,"hint":"В тексте поста №7 замените обобщённый случай на реальный. Проверьте, что нет названий и цифр, которые нельзя раскрывать.","postRefs":[7]},{"id":21,"week":5,"block":"Контент","title":"Опубликовать пост №8","text":"Собрать пост №8 из черновика кейса, если кейс готов. Если нет — перенести на 6 неделю и ничего не публиковать.","result":"Один честный кейс или перенос.","minutes":15,"hint":"Текст поста №8 — во вкладке «Контент»: нажмите «Копировать текст». Прочитайте строку «Перед публикацией» и адаптируйте текст под свой опыт.","postRefs":[8]},{"id":22,"week":5,"block":"Помощь","title":"Найти 2 сообщества и площадку","text":"Найти 2 новых профильных сообщества (форум, чат, группа VK) и 1 площадку для историй. Записать в «Ещё → Заметка»: название, ссылку, почему там ваши люди.","result":"Список площадок дополнен.","minutes":10,"hint":"Ищите по словам «ЧПУ», «Fanuc», «наладка», «ЧПУшник», «Токарь — это звучит гордо». Запишите ссылки в «Заметку».","postRefs":[]},{"id":23,"week":6,"block":"Контент","title":"Опубликовать пост №9","text":"Опубликовать пост №9 «Три ошибки при пусконаладке» с реальными примерами.","result":"Пост с позицией.","minutes":15,"hint":"Текст поста №9 — во вкладке «Контент»: нажмите «Копировать текст». Прочитайте строку «Перед публикацией» и адаптируйте текст под свой опыт.","postRefs":[9]},{"id":24,"week":6,"block":"Контент","title":"Опубликовать пост №10","text":"Опубликовать пост №10 «Один макрос, который заменяет ручной расчёт»: пример кода или словесная постановка + фрагмент.","result":"Пример макроса или фрагмент логики.","minutes":25,"hint":"Текст поста №10 — во вкладке «Контент»: нажмите «Копировать текст». Прочитайте строку «Перед публикацией» и адаптируйте текст под свой опыт.","postRefs":[10]},{"id":25,"week":6,"block":"Помощь","title":"2 ответа на форуме","text":"Дать 2 ответа на форуме. Цель — 10 содержательных ответов за 6 недель.","result":"Счётчик ответов в трекере.","minutes":15,"hint":"2 ответа за эту неделю. Цель за 6 недель — 10 содержательных ответов. Ссылку на канал не вставляйте без пользы для спрашивающего.","postRefs":[]},{"id":26,"week":6,"block":"Упаковка","title":"Обновить оглавление и закреп","text":"Составить оглавление канала и обновить закреплённый пост: 3 лучших поста.","result":"Новый подписчик понимает, с чего начать.","minutes":5,"hint":"Соберите 3 лучших или самых полезных поста и кратко опишите, что в каждом. Опубликуйте отдельным постом-навигацией и закрепите. В MAX можно закрепить несколько постов: закрепите и пост №1, и оглавление.","postRefs":[]},{"id":27,"week":7,"block":"Доказательства","title":"Опубликовать пост №11","text":"Довести мини-кейс до публикации: пост №11. Фото только нейтральное (экран стойки без названия заказчика, деталь без чертежа-идентификатора).","result":"Один кейс в публичном доступе.","minutes":20,"hint":"Текст поста №11 — во вкладке «Контент»: нажмите «Копировать текст». Прочитайте строку «Перед публикацией» и адаптируйте текст под свой опыт.","postRefs":[11]},{"id":28,"week":7,"block":"Помощь","title":"Написать 2 сервисным компаниям","text":"Написать 2 сервисным компаниям или пусконаладочным организациям из отрасли. Цель — не работа, а короткий разговор о том, какие случаи им бывают непонятны. Шаблон — в «Ещё → Шаблоны».","result":"2 отправленных сообщения, 1–2 ответа.","minutes":10,"hint":"Шаблон — «Ещё → Шаблоны → Первое сообщение сервисной компании / коллеге из отрасли». Цель — разговор о задачах, а не продажа.","postRefs":[]},{"id":29,"week":7,"block":"Доказательства","title":"Сохранить отзыв","text":"Если пришёл отзыв — сохранить его текст в «Ещё → Заметка»; при желании и с согласия автора оформить цитатой в следующем посте.","result":"Отзыв сохранён с согласия автора.","minutes":10,"hint":"Если отзыв пришёл — перенесите его дословно (с согласия автора) в «Ещё → Заметка». Можно процитировать в следующем посте.","postRefs":[]},{"id":30,"week":7,"block":"Упаковка","title":"Проверить поиск в MAX","text":"Проверить, находится ли канал в поиске MAX по названию и описанию: «ЧПУ Fanuc наладка». Зафиксировать результат.","result":"Первая точка сравнения.","minutes":5,"hint":"Публичный канал ищется по нику, названию и описанию. Впишите «ЧПУ», «Fanuc», «наладка», «диагностика», «макросы».","postRefs":[]},{"id":31,"week":8,"block":"Контент","title":"Переработать лучший пост","text":"Неделя без нового поста: переработать лучший пост месяца — добавить пример, исправить непонятные места. Обновлённую версию не публиковать заново; дополнить её отдельным постом на 10-й неделе.","result":"Улучшенная версия лидера.","minutes":20,"hint":"Не публикуйте переработанную версию заново как новый пост. Улучшите текст у себя; материал для нового поста появится на 9–10 неделе.","postRefs":[]},{"id":32,"week":8,"block":"Анализ","title":"Подвести итоги месяца 2","text":"Подвести итог месяца 2: сколько публикаций, ответов, контактов и откликов; что зашло лучше. Вывод записать в «Ещё → Заметка».","result":"Заполнены поля и вывод.","minutes":10,"hint":"Пересмотрите заметки за 8 недель: что далось легче, какие темы откликнулись, что стоит изменить. Вывод запишите в «Заметку».","postRefs":[]},{"id":33,"week":8,"block":"Анализ","title":"Выбрать тему-продолжение","text":"Выбрать 1 тему, которая зашла лучше всего, и запланировать на неделю 9 продолжение в виде отдельного поста.","result":"1 тема-продолжение.","minutes":5,"hint":"Выберите тему с лучшим откликом (просмотры, комментарии, вопросы). Продолжение — отдельный пост с новым примером, а не повтор.","postRefs":[]},{"id":34,"week":8,"block":"Помощь","title":"Ответить на 2 вопроса","text":"Ответить на 2 вопроса. Если есть личные вопросы в комментариях — ответить и предложить уточнить в личке.","result":"2 ответа, 0–1 диалог.","minutes":15,"hint":"Отвечайте на вопросы под постами и в личных сообщениях. Если вопрос сложный — предложите уточнить детали в личке.","postRefs":[]},{"id":35,"week":9,"block":"Контент","title":"Опубликовать пост №13","text":"Опубликовать пост №13 «Чему не учат в учебниках по ЧПУ»: описать 3–4 свои вещи, которых не было в обучении. Если тема за 9 недель не зашла — взять продолжение лучшего поста.","result":"Пост-позиция после паузы.","minutes":20,"hint":"Текст поста №13 — во вкладке «Контент»: нажмите «Копировать текст». Прочитайте строку «Перед публикацией» и адаптируйте текст под свой опыт.","postRefs":[13]},{"id":36,"week":9,"block":"Помощь","title":"Найти 1 новое место для ответа","text":"Найти 1 новое место: канал, чат, сообщество, где есть вопрос без ответа. Дать содержательный ответ. Ссылку на канал — только если уместно.","result":"1 новый источник трафика.","minutes":15,"hint":"Новое место: профильный чат MAX, группа VK или форум. Сначала почитайте правила и тон общения, затем дайте один полезный ответ.","postRefs":[]},{"id":37,"week":9,"block":"Доказательства","title":"Оформить мини-кейс с цифрами","text":"Выбрать один законченный эпизод и оформить мини-кейс с цифрами (что было до/после, сколько проверок, время). Без имён заказчиков.","result":"Черновик кейса с числами.","minutes":15,"hint":"Добавьте цифры, которые можно подтвердить: сколько проверок, сколько времени заняло, что изменилось после. Запишите черновик в «Заметку».","postRefs":[]},{"id":38,"week":9,"block":"Упаковка","title":"Добавить отзывы на сайт","text":"Если в отзывах/благодарностях появились первые цитаты — добавить на сайт блок «Отзывы». Если нет — оставить заготовку.","result":"Сайт обновлён.","minutes":10,"hint":"Публикуйте цитату только с согласия автора. Нет отзывов — просто пропустите задачу и вернитесь к ней позже.","postRefs":[]},{"id":39,"week":10,"block":"Контент","title":"Опубликовать пост №12","text":"Опубликовать пост №12 — итоги первого этапа: «Что я понял за 60 дней» или «10 вопросов, которые мне задают чаще всего».","result":"Пост-итог, на который легко ссылаться.","minutes":20,"hint":"Текст поста №12 — во вкладке «Контент»: нажмите «Копировать текст». Прочитайте строку «Перед публикацией» и адаптируйте текст под свой опыт.","postRefs":[12]},{"id":40,"week":10,"block":"Анализ","title":"Проверить источники подписчиков","text":"Проверить, откуда пришли подписчики: спросить 2–3 новых подписчиков, посмотреть статистику переходов. Результат записать в «Ещё → Заметка».","result":"Понимание 1–2 главных источников.","minutes":10,"hint":"Если подписчиков пока мало — просто отметьте задачу: сигнала ещё нет. Не выдумывайте источники.","postRefs":[]},{"id":41,"week":10,"block":"Помощь","title":"Написать 2 руководителям","text":"Написать 2 руководителям производств или сервисникам: короткое письмо о том, с чем вы помогаете, со ссылкой на канал и сайт. Не продавать услугу, а предложить помощь с конкретной задачей. Шаблон — в «Ещё → Шаблоны».","result":"2 письма, 0–2 ответа.","minutes":10,"hint":"Шаблон — «Ещё → Шаблоны → Руководителю производства / владельцу цеха». Не продавайте услугу; предложите помочь с конкретной задачей.","postRefs":[]},{"id":42,"week":11,"block":"Упаковка","title":"Подготовить QR и короткую строку","text":"Сделать QR-код на ссылку канала или сайта в любом бесплатном генераторе, сохранить картинку в заметках или фото. Короткая строка для визитки: «Альберт Сафиуллин — наладка и диагностика ЧПУ Fanuc» и ссылка.","result":"Материал для личной встречи и переписки.","minutes":10,"hint":"QR можно показать с экрана телефона в переписке или распечатать позже. Проверьте, что код ведёт на рабочую ссылку.","postRefs":[]},{"id":43,"week":11,"block":"Контент","title":"Опубликовать пост №14","text":"Опубликовать пост №14 (второй макрос или разбор) — из лучшей рубрики по итогам 10 недель.","result":"Ещё один сильный практический пост.","minutes":25,"hint":"Текст поста №14 — во вкладке «Контент»: нажмите «Копировать текст». Прочитайте строку «Перед публикацией» и адаптируйте текст под свой опыт.","postRefs":[14]},{"id":44,"week":11,"block":"Доказательства","title":"Добавить внешнее доказательство","text":"Добавить в «Ещё → Заметка» внешнее доказательство: отзыв, благодарность, вопрос от незнакомого человека или приглашение.","result":"Первое внешнее доказательство.","minutes":10,"hint":"Внешний факт — отзыв, благодарность, вопрос от незнакомого человека, приглашение на работу или консультацию. Запишите его в «Заметку» с датой.","postRefs":[]},{"id":45,"week":11,"block":"Помощь","title":"Ответить ещё на 2 вопроса","text":"Ответить ещё на 2 вопроса.","result":"2 ответа.","minutes":15,"hint":"2 ответа за неделю. Отвечайте по существу, без ссылок. Если уместно — сошлись на свой разбор.","postRefs":[]},{"id":46,"week":12,"block":"Контент","title":"Опубликовать пост №15","text":"Опубликовать пост №15 — разбор реального случая или итог «что мне принесло 90 дней».","result":"Финальный пост цикла.","minutes":15,"hint":"Текст поста №15 — во вкладке «Контент»: нажмите «Копировать текст». Прочитайте строку «Перед публикацией» и адаптируйте текст под свой опыт.","postRefs":[15]},{"id":47,"week":12,"block":"Анализ","title":"Заполнить итоговый дашборд","text":"Подвести итоги: выпущено из плана, подписчики, просмотры, сохранения, комментарии, ответы на форумах, исходящие контакты, отзывы, обращения. Цифры и вывод записать в «Ещё → Заметка».","result":"Итог 90 дней.","minutes":15,"hint":"Запишите в «Заметку»: выпущено из плана, подписчики, просмотры, сохранения, комментарии, ответы на форумах, исходящие контакты, отзывы, обращения. XLSX-трекер тоже обновите, если ведёте его.","postRefs":[]},{"id":48,"week":12,"block":"Анализ","title":"Принять решение по итогам 90 дней","text":"Принять решение по итогам 90 дней: продолжать это же направление, сузить тему или сменить формат. Записать решение в «Ещё → Заметка».","result":"Записанное решение на следующий цикл.","minutes":10,"hint":"Если есть заказы и приглашения — продолжайте. Если отклик только на одну тему — сузьте её. Если тишина — смените площадку или формат, но не профессию.","postRefs":[]},{"id":49,"week":12,"block":"Помощь","title":"Написать 3 новым контактам","text":"Написать 3 новым контактам, с которыми были содержательные обсуждения. Спросить, что им было бы полезно читать дальше.","result":"3 ответа, темы на следующий цикл.","minutes":10,"hint":"Спросите, что им было бы полезно читать дальше. Ответы — это темы на следующий цикл. Запишите их в «Заметку».","postRefs":[]},{"id":50,"week":12,"block":"Упаковка","title":"Обновить закреп и «О себе»","text":"Обновить закреп и «О себе»: добавить доказательства, накопленные за 90 дней.","result":"Канал соответствует новому опыту.","minutes":5,"hint":"Обновите описание канала, добавив самые сильные факты за 90 дней. Закрепите самый полезный пост или обновлённое оглавление.","postRefs":[]}],"posts":[{"n":1,"week":1,"rubric":"Знакомство","type":"ядро бренда","title":"Кто я и о чём этот канал","task":"Первый пост. Публикация в закреп. Без ИИ-текста.","formatline":"Текст, ~1100 знаков  ·  статус: ядро, публикуем в плановую неделю","text":"Меня зовут Альберт Сафиуллин. По работе я наладчик станков с ЧПУ, сейчас — пусконаладчик. Токарная и фрезерная группы, стойка Fanuc.\n\nПишу программы прямо со стойки. Читаю ладдер. Копаюсь в параметрах. Знаю макросы.\n\nЧаще всего ко мне приходят, когда станок работает «почти нормально»: деталь уходит на сотку, ось иногда теряет позицию, после замены узла ничего не едет. В таких случаях важно проверить не одну гипотезу, а всю цепочку: от механики и концевиков до логики PLC, параметров и программы.\n\nЗдесь буду писать о том, как ищу причину. Разборы, заметки со стойки, фрагменты макросов, иногда просто истории из цеха. Без камеры на лице — не мой формат. Без «волшебных таблеток» и советов вида «переустановите винду».\n\nЭто не академический учебник. Это записки практика, который каждый день имеет дело с реальными станками. Если найдёте ошибку — напишите в комментариях, спокойно поправлю.\n\nЕсли вам это близко — оставайтесь. Инженеры Fanuc, наладчики пусконаладчики, да и просто любопытные — будут рад встрече.\n\nП.С. Начинаю с малого. Первые три месяца — о диагностике и программировании на стойке."},{"n":2,"week":1,"rubric":"Разбор","type":"важный","title":"С чего начинаю диагностику: цепочка проверки","task":"Перед изданием сверить с личной практикой; убрать пункты, которых нет.","formatline":"Текст, ~1300 знаков  ·  статус: можно перенести","text":"Станок встал. Самое заманчивое — сразу крутить параметры или тыкать в ладдер. Так можно долго ходить по кругу и найти не причину, а десять сопутствующих фактов.\n\nЯ иду по цепочке, от внешнего к внутреннему. Запоминаю не в каком порядке нажимать кнопки, а что за чем проверять и какую гипотезу проверка убивает.\n\n1. Питание и аварийные цепи. Приходит ли на привод то, что должно. Не висит ли EMG. Цепи безопасности — прежде всего. Без них логика и параметры ничего не скажут.\n\n2. Состояние PLC: что «видит» ладдер. Базовые сигналы: готовность приводов, разрешение, концевики, датчики. Ищу не «где ошибка», а где цепочка рвётся.\n\n3. Логика: что должно было произойти. Если команда есть, а ось не поехала, смотрю, разрешено ли движение в этот момент и что ещё ждёт система.\n\n4. Привод и обратная связь. Ошибки привода, энкодер, механика. Часто «логическая» проблема на деле оказывается механической или наоборот.\n\n5. Параметры и программа. Только теперь смотрю режимы, корректоры, координаты, G-код. Если дошли сюда — уже отсекли половину экзотических версий.\n\nГлавный принцип: одна проверка — один вывод. Не «на всякий случай подкрутить», а «изменить ровно то, что проверяет версию».\n\nА как вы начинаете, когда станок встал? С привода? С ладдера? С разговора с оператором? Напишите в комментариях: соберу разные подходы."},{"n":3,"week":3,"rubric":"Разбор","type":"ядро бренда","title":"Что читает наладчик в ладдере","task":"До публикации заменить общие места одним конкретным примером из своей практики (адреса, сигнал, цепочка — без данных завода).","formatline":"Текст, ~1500 знаков  ·  статус: ядро, публикуем в плановую неделю","text":"Ладдер — это не магия и не «программирование для посвящённых». Это схема, которая показывает, какие сигналы должны сойтись, чтобы станок сделал следующий шаг.\n\nНаладчику ладдер чаще нужен не для того, чтобы переписать PLC, а чтобы понять: где именно ожидание. На экране одна ошибка, а причин у неё может быть несколько, и все они сидят в разных цепочках.\n\nЧто я ищу в ладдере:\n\nГде рвётся цепочка. Смотрю не только на катушку, а на всю цепочку до неё. Если цепочка собрана, а катушка не сработала — вопрос к условиям перехода или к режиму.\n\nРежим и разрешения. Станок может быть исправен, но находиться в режиме, где движение запрещено: нет разрешения, не выполнено условие, активен другой режим. В ладдере это видно как конкретная несошедшаяся ветвь.\n\nДубли и перекрёстные связи. Один и тот же сигнал может использоваться в разных местах и в разных условиях. Изменение одного бита «здесь» может выстрелить «там». Поэтому ладдер меняю только когда понимаю всю цепочку целиком.\n\nЧто НЕ надо делать. Не переписывать ладдерные секции методом тыка на рабочем станке. И не отключать защиты, чтобы «проверить». На пусконаладке ошибка в логике может стоить дороже, чем ошибка в программе обработки.\n\nЛаддер — это способ увидеть ход мыслей системы. Наладчику достаточно научиться читать эту логику как путь сигнала. Начинать стоит с простых вещей: смена инструмента, охлаждение, дверь, вращение шпинделя.\n\nПродолжу эту тему. Если есть конкретный сигнал или цепочка, про которую хотелось бы разобраться — пишите в комментариях."},{"n":4,"week":3,"rubric":"Практика на стойке","type":"важный","title":"Зачем наладчику макросы","task":"До публикации уточнить: какой конкретный макрос вы применяли. Вставить фрагмент из поста №10.","formatline":"Текст, ~1400 знаков  ·  статус: можно перенести","text":"Стандартный G-код хорошо описывает обработку: куда идти, чем резать, с какой подачей. Но он плохо описывает повторяющиеся вычисления и семейства похожих деталей.\n\nИменно здесь начинаются макросы Fanuc Custom Macro B. Это переменные, арифметика, циклы и условия прямо на стойке. Программу можно сделать параметрической: один номер детали — и меняется диаметр, длина, количество карманов, раскладка отверстий.\n\nГде это реально нужно наладчику:\n\n— обработка семейства деталей с одинаковой геометрией и разными размерами;\n\n— однотипные операции, которые считаются по формуле, — шаг, смещение, количество проходов;\n\n— нестандартная логика, которую неудобно проверять по каждому кадру стандартного кода;\n\n— быстрые проверки на стойке без CAM: надо посмотреть положение, посчитать точку, выставить систему координат.\n\nЧто важно помнить. Макрос — это программа, и она может ошибаться не меньше обычной. Если формула врёт, цикл неправильно считает границы, а переменная не инициализирована, станок это не заметит. Проверять на металле такое нужно осторожно. В идеале — сначала проверить логику на малой подаче или без касания заготовки.\n\nМакросы — это второй инструмент после чтения ладдера. Ладдер показывает, почему станок ждёт. Макрос решает, как сделать то, что стандартным циклом неудобно.\n\nВ ближайших постах покажу один конкретный пример. Если у вас есть задача, которая просится в макрос — опишите её в двух словах, может, разберём."},{"n":5,"week":4,"rubric":"Разбор","type":"ядро бренда","title":"Пять параметров, которые я проверяю первыми","task":"ОБЯЗАТЕЛЬНО переписать под личную практику. Не публиковать номера, если не уверены в назначении для данной модели/версии.","formatline":"Текст, ~1800 знаков  ·  статус: ядро, публикуем в плановую неделю","text":"В этой публикации — не готовый рецепт «поставь сюда и всё заработает». Это мои ориентиры: на что смотрю прежде всего и какую гипотезу этим проверяю. Номера и значения отличаются в зависимости от модели стойки, версии и конфигурации, поэтому сверяйтесь с документацией к своему станку.\n\n1. Режим работы и выборка осей. Не едет ось — смотрю, разрешено ли движение в текущем режиме, активна ли нужная система координат.\n\n2. Ограничения хода. Проверяю, не упирается ли расчётная точка в программное ограничение. Ошибка выглядит как отказ, а на деле станок честно не пускает себя в зону, которой нет.\n\n3. Связь с приводом. Смотрю, виден ли привод, есть ли ошибка, снят ли тормоз. «Станок молчит» и «привод не готов» — разные диагнозы.\n\n4. Обратная связь и энкодер. Пульс, рассогласование, положение. После замены узла или сброса нуля смотрю это первым делом.\n\n5. Программа и корректоры. Смещения, корректоры инструмента, координаты текущей позиции. Сюда захожу в последнюю очередь — при условии, что предыдущие четыре пункта чистые. Иначе легко всю жизнь менять корректор, который ни при чём.\n\nПример того, зачем нужен порядок.\n\nОсь теряет позицию. Первое желание — менять параметры. Но если смотреть на привод, можно увидеть ошибку рассогласования. Тогда причина может быть в механике или в обратной связи, а не в «настройках».\n\nПосле этого параметры — это уже способ подтвердить или исключить версию. Например, проверить ограничения или привязку.\n\nВывод простой: параметр — не кнопка «починить», а инструмент проверки.\n\nКакой из этих пунктов чаще всего оказывается вашим первым? Голосуйте в реакциях или пишите в комментариях.\n\nВажно: приведённое — практический порядок осмотра, а не официальная инструкция по диагностике Fanuc. Перед изменением параметров делайте резервную копию: это ваша страховка."},{"n":6,"week":4,"rubric":"Позиция","type":"важный","title":"Почему «перезагрузить стойку» — плохой совет","task":"Черновик на 4 неделю. При желании замените личной историей.","formatline":"Текст, ~950 знаков  ·  статус: можно перенести","text":"«Выключите и включите» — самый частый совет в любой отрасли. Иногда он правда помогает: стойка вышла из некорректного состояния, сбросилась ошибка.\n\nНо плох он не тем, что не работает. Плох он тем, что не оставляет знания.\n\nПосле перезагрузки станок может заработать. А может — не заработать через смену. И если мы не поняли, почему ошибка появилась, мы будем жить от перезагрузки до перезагрузки и копить риск крупной поломки.\n\nКогда перезагрузка уместна? Когда она — сознательный шаг диагностики: «сейчас я сбрасываю состояние и смотрю, воспроизводится ли ошибка», с записью кода, условий и того, что произошло перед сбоем.\n\nКогда она вредна? Когда ею заменяют чтение ладдера, просмотр истории ошибок, разговор с оператором и проверку цепочки.\n\nПарадокс: короткий путь часто занимает больше времени.\n\nРасскажите, было ли у вас так: «перезагрузили — заработало», а через неделю встало так, что уже не поднялось. Что оказалось на самом деле?"},{"n":7,"week":5,"rubric":"Разбор","type":"ядро бренда","title":"Разбор: почему станок теряет позицию","task":"Заменить на реальный случай. Структура та же: что видели → что проверили → причина → что сделали.","formatline":"Текст, ~1700 знаков  ·  статус: ядро, публикуем в плановую неделю","text":"Ось теряет позицию. Деталь уходит, после нескольких циклов накапливается ошибка. По ложному пути легко уйти в параметры, но не обязательно причина там.\n\nРазберу на типичном примере, как выглядит мой маршрут.\n\nЧто видно. Оператор говорит: «уходит размер после нескольких деталей». Станок не падает, ошибок привода может не быть. Если ошибка накапливается, это не случайный сбой на одном кадре.\n\nШаг 1. Где накапливается отклонение. Проверяю, связано ли оно с осью или с пересчётом корректоров. Смотрю, меняется ли картина после сброса текущей позиции. Если после сброса нуля всё повторяется ровно через то же число циклов — версия смещается в сторону механики, обратной связи или перегрева.\n\nШаг 2. Механика и обратная связь. Люфт, зазоры, состояние ШВП и направляющих, нагрев. Не забываем про энкодер. Случай с «поехала после прогрева» — это отдельная ветка.\n\nШаг 3. Что происходит в приводе. Смотрю ошибки и предупреждения, рассогласование. Параметры имеют смысл, если известна модель привода и версия.\n\nШаг 4. Программа. Компенсации, корректоры, смена инструмента. Всякое бывает: иногда «ось теряет позицию», а на деле инструмент не тот.\n\nЧто сделали. Нашли причину — устранили, а не замаскировали корректором. Это важно: временная компенсация ради сдачи партии нормальна, но потом нужно вернуться и найти корень.\n\nМораль без морали: теряет позицию — не значит «параметры сбились». Сначала определите закономерность, потом ищите.\n\nЕсли опишете свой похожий случай в комментариях — попробую подсказать, с какой ветки начать.\n\nВажное ограничение: это обобщённый разбор, а не полная диагностика вашего станка. Решения по конкретному оборудованию принимайте после проверки на месте."},{"n":8,"week":5,"rubric":"Кейс","type":"важный","title":"Разбор из практики: [коротко опишите случай]","task":"Черновик на 5 неделю. Заполнить поля шаблона. Фото — только если не раскрывают заказчика.","text":"[ЗАГОЛОВОК] Коротко и технически: «Токарный с Fanuc: ошибка [код] после смены инструмента» или «Фрезер: сбился ноль детали после [что]».\n\n[ЧТО БЫЛО] Одна фраза о симптоме. Что видит оператор, что слышно, что показывает стойка.\n\n[ОГРАНИЧЕНИЯ] Без имени заказчика, названия завода, номера цеха, кадров с чертежами и заготовкой. Модель — только если не идентифицирует вас. Если сомневаетесь — обобщите: «станок с Fanuc 0i-TF, токарная группа».\n\n[ЧТО ПРОВЕРИЛ]\n\n1. По питанию и блокировкам.\n\n2. По цепочке в ладдере.\n\n3. По приводу и механике.\n\n4. По программе и корректорам.\n\n[ПРИЧИНА] Конкретно. При необходимости — «причина оказалась не в том, о чём думали сначала».\n\n[ЧТО СДЕЛАЛ] Пошагово: что изменил, как проверил результат, какие меры принял, чтобы не повторилось.\n\n[ЧЕМ ПОЛЕЗНО ДРУГИМ] Один вывод. Например: «если ошибка повторяется на [условие] — сначала проверьте [цель], а не параметры».\n\n[ПРИГЛАШЕНИЕ] «Если у вас такое было — расскажите, что помогло. Если хотите разобрать свой случай — пишите в комментариях, без личных данных.»"},{"n":9,"week":6,"rubric":"Позиция","type":"ядро бренда","title":"Три ошибки при пусконаладке","task":"До публикации убрать пункты, которых не было в личной практике; добавить один свой пример.","formatline":"Текст, ~1100 знаков  ·  статус: ядро, публикуем в плановую неделю","text":"Пусконаладка — это время, когда хочется сделать быстро и ничего не упустить. Вот три ошибки, которые встречаются чаще всего, когда станок только вводят в эксплуатацию.\n\nОшибка 1. Менять несколько вещей сразу.\n\nПодкрутили параметр, поменяли корректор, поправили программу — и не поняли, что именно помогло. Если что-то стало хуже, вернуться уже некуда. Меняйте по одному, записывайте, что меняли и зачем.\n\nОшибка 2. Не сохранить исходное.\n\nПеред изменением — резервная копия параметров, уставок, программы, логики. Это занимает минуты, а решает вопросы часами. Нет бэкапа — нет права на рискованный эксперимент.\n\nОшибка 3. Оставить «временное» навсегда.\n\nБыстрый воркараунд, чтобы сдать деталь, — нормально. Если он не вернуться, превращается в постоянный. Опасность в том, что через полгода никто уже не помнит, почему так сделано. Маркируйте временные решения.\n\nЧто бы вы добавили? Какая ошибка пусконаладки стоила вам больше всего времени и нервов? Без имён и названий заказчиков, просто ситуация."},{"n":10,"week":6,"rubric":"Практика на стойке","type":"важный","title":"Один макрос, который заменяет ручной расчёт","task":"Проверить на стойке или в симуляторе. Вставить реальный рабочий фрагмент и адаптировать пояснения под свою логику.","text":"Покажу пример, зачем нужен параметрический расчёт на стойке. Вместо отдельной программы под каждый размер — одна программа, где размеры задаются в начале.\n\nЗадача: равномерно распределить несколько одинаковых отверстий по окружности. Такая логика встречается при обработке фланцев, дисков, крышек.\n\nИдея макроса:\n\n— задаём радиус R, количество отверстий N и начальный угол;\n\n— в цикле считаем координаты каждого отверстия;\n\n— по очереди позиционируем и обрабатываем.\n\nФрагмент (адаптировать под вашу систему и условия обработки!):\n\n#100 = 50.        (радиус расположения отверстий, мм)\n#101 = 6.         (число отверстий)\n#102 = 0.         (начальный угол, градусы)\n#103 = 1.         (счётчик)\nWHILE [#103 LE #101] DO1\n  #110 = #102 + [#103 - 1] * [360. / #101]\n  #111 = #100 * COS[#110]\n  #112 = #100 * SIN[#110]\n  (ВСТАВЬТЕ: позиционирование X#111 Y#112 и обработка отверстия)\n  #103 = #103 + 1\nEND1\n\nЭто не готовая программа обработки. Здесь нет режимов, подхода, отвода, коррекций и обходов — они зависят от вашего станка и операции. Важен сам принцип: размеры и число элементов задаются переменными, а положение считается в цикле.\n\nНа что смотреть:\n\n— инициализировать переменные до цикла и не использовать их имена в других макросах;\n\n— проверить, что угол в градусах, а функция COS/SIN ожидает именно его (в Custom Macro B — градусы);\n\n— считать, в какой системе координат вы находитесь;\n\n— проверить результат без резания: вывести координаты или пройти на безопасном смещении.\n\nПосле такого примера понятно, почему макрос — это не «чтобы было красиво умно», а практичный инструмент наладчика.\n\nХотите, чтобы в следующий раз разобрали другой пример: сетка отверстий, карман, нарезание резьбы? Напишите в комментариях.\n\nПроверяйте программу до запуска на заготовке. Ответственность за безопасность — на том, кто ведёт наладку."},{"n":11,"week":7,"rubric":"Кейс","type":"важный","title":"Кейс: [как я искал причину]","task":"Заполнить по структуре. Это второй, более подробный кейс из реальной практики.","text":"[ЗАГОЛОВОК] Например: «Почему станок останавливался через час после запуска».\n\n[ЧТО ЗАМЕТИЛИ] Не «станок сломался», а конкретное наблюдение: через какое время, в какой операции, с каким кодом или без него.\n\n[ЧТО ПРОВЕРИЛИ СНАЧАЛА] Ваша первая гипотеза. Честно напишите, что она не подтвердилась. В разборе ошибок читатель видит вашу логику.\n\n[ЧТО ОКАЗАЛОСЬ] Причина. Если она была неожиданной — хорошо.\n\n[КАК УСТРАНИЛИ] Что конкретно сделали. Если временная мера — так и напишите.\n\n[ЧТО БЫ НЕ ДЕЛАТЬ] Один совет читателю. Например: «если ошибка появляется только при прогреве — не увеличивайте допуски, ищите источник нагрева».\n\n[ВОПРОС ЧИТАТЕЛЮ] «Было ли у вас нечто похожее?»\n\nПубликация согласована с местом работы? Если не уверены — не пишите конкретику: назовите стойку и класс станка, замените детали на аналоги."},{"n":12,"week":10,"rubric":"Позиция","type":"ядро бренда","title":"Что я понял за 60 дней в публичности (итог этапа)","task":"Черновик-шаблон. Написать своими словами по итогам 2 месяцев. Если личный бренд стартовал, а не идёт — честно сказать, что наоборот.","formatline":"Текст, ~800 знаков  ·  статус: ядро, публикуем в плановую неделю","text":"Прошло два месяца, как я начал вести этот канал и писать о своей работе публично. Не большой юбилей, но повод оглянуться.\n\nТри вещи, которые заметил.\n\nПервое. Полезное — это не «интересно», а «применимо». Посты, где есть конкретика — что смотреть и в каком порядке, — откликаются сильнее, чем рассуждения о том, как всё устроено в целом.\n\nВторое. Вопросы от читателей — это не только помощь им. Иногда именно чужой вопрос заставляет сформулировать то, что ты делал на автомате.\n\nТретье. Публичность — это привычка. Пока пост не опубликован, он — «мысль». Опубликованный — часть разговора.\n\nЧто дальше? Продолжаю разборы и заметки со стойки. Если есть тема, которую стоит разобрать — пишите в комментариях. Если есть случай, который не даёт покоя, — тем более.\n\nИ спасибо тем, кто читал, отвечал и спорил. Это помогает."},{"n":13,"week":9,"rubric":"Позиция","type":"важный","title":"Чему не учат в учебниках по ЧПУ","task":"Описать 3–4 свои вещи, которых не было в обучении.","formatline":"Текст, ~850 знаков  ·  статус: можно перенести","text":"Учебник по ЧПУ даёт каркас: коды, циклы, координаты, интерполяцию. Это нужно. Но на станке выясняется, что большая часть времени уходит не на написание программы, а на другое.\n\n— Понять, что видит система. Ладдер, цепочки сигналов, режимы — то, чего в учебнике по программированию почти нет.\n\n— Отделить железо от логики. Понимать, что ошибка в настройках — не единственная и даже не самая частая версия.\n\n— Объяснить решение человеку. Оператору, технологу, руководителю. Без этого даже верное решение не будет принято.\n\n— Не сломать то, что работает. Перед тем как «улучшить», сделать резервную копию. Звучит скучно, спасает часто.\n\nПервые годы кажется, что главное — знать команды. Потом понимаешь: главное — уметь задавать правильный вопрос оборудованию.\n\nА чему, на ваш взгляд, не учат в учебниках? Что вас реально подготовило к работе?"},{"n":14,"week":11,"rubric":"Практика на стойке","type":"ядро бренда","title":"Макрос: сетка отверстий или другой пример на выбор","task":"Написать собственный пример: сетка отверстий по прямоугольному полю или другой практичный случай. Проверить код.","text":"Продолжаю тему макросов. В прошлый раз считали отверстия по окружности. Теперь — прямоугольная сетка.\n\nЗадача: обойти сетку отверстий с заданным шагом по X и Y.\n\nИдея:\n\n— задаём начало сетки X0, Y0;\n\n— шаг по X и Y, число отверстий по осям;\n\n— вложенные циклы перебирают столбцы и строки, координаты считаются на месте.\n\nСтруктура:\n\n#200 = 0.    (X начала сетки)\n#201 = 0.    (Y начала сетки)\n#202 = 10.   (шаг по X)\n#203 = 5.    (шаг по Y)\n#204 = 4.    (число столбцов)\n#205 = 3.    (число строк)\n#206 = 1.    (строка)\n#207 = 1.    (столбец)\nWHILE [#206 LE #205] DO1\n  #207 = 1.\n  WHILE [#207 LE #204] DO2\n    #220 = #200 + [#207 - 1] * #202\n    #221 = #201 + [#206 - 1] * #203\n    (ВСТАВЬТЕ: позиционирование X#220 Y#221 и обработка отверстия)\n    #207 = #207 + 1.\n  END2\n  #206 = #206 + 1.\nEND1\n\nПеред запуском на заготовке: проверьте, что в вашей версии стойки доступны нужные уровни вложенности циклов (их число ограничено — сверьтесь с руководством), что переменные не пересекаются с уже используемыми в ваших программах, и что нет конфликта со смещениями и корректорами.\n\nИ обязательно — тестовый проход без резания или на безопасной высоте. Макрос не спасает от ошибки в логике: он её воспроизводит одинаково быстро.\n\nЗачем это наладчику? На стойке, без CAM, можно быстро описать повторяющуюся операцию. А ещё — лучше понять, как программа работает, когда видишь не готовый G-код, а саму логику.\n\nЕсли сделаете свой пример и он заработает — поделитесь в комментариях. Интересно, какие задачи чаще всего просятся в макрос."},{"n":15,"week":12,"rubric":"Итог","type":"ядро бренда","title":"Что мне дали 90 дней (итог цикла)","task":"Заполнить после 12 недель реальными цифрами из дашборда трекера.","formatline":"Текст, ~750 знаков  ·  статус: ядро, публикуем в плановую неделю","text":"Вот и всё: двенадцать недель, пятнадцать публикаций. Пора оглянуться.\n\nЧто было за эти дни. Разборы, заметки о диагностике, макросы, кусочек практики. Старался писать так, чтобы читатель мог взять и проверить.\n\nЧто получилось, по моим ощущениям. [ВПИШИТЕ: лучший пост, самый неожиданный отзыв, вопрос, который заставил задуматься.]\n\nЧему научился сам. [ВПИШИТЕ: например, «формулировать порядок проверки так, чтобы было понятно другому».]\n\nЧто дальше. Продолжаю. [ВПИШИТЕ: какая тема следующая, в каком формате.]\n\nЕсли вы дочитали до конца — спасибо. Если из всего цикла вам пригодился хотя бы один разбор — это уже хорошо.\n\nИ вопрос к вам: о чём было бы полезно читать дальше? Ладдер? Макросы? Разные стойки? Организация наладки? Напишите в комментариях."}],"weeks":[{"n":1,"focus":"Упаковка и старт"},{"n":2,"focus":"Доказательства"},{"n":3,"focus":"Ладдер и макросы"},{"n":4,"focus":"Позиция и чек-лист"},{"n":5,"focus":"Первый реальный разбор"},{"n":6,"focus":"Позиция и макрос"},{"n":7,"focus":"Кейс и отзыв"},{"n":8,"focus":"Итоги месяца 2"},{"n":9,"focus":"Углубление"},{"n":10,"focus":"Итоги этапа"},{"n":11,"focus":"Повтор удачного"},{"n":12,"focus":"Итог цикла"}],"templates":[{"id":"about","title":"Описание канала MAX","text":"Альберт Сафиуллин. Наладка и пусконаладка станков с ЧПУ Fanuc. Токарная и фрезерная группы.\n\nПублично разбираю, где искать причину: ладдер, параметры, программа. Макросы на стойке. Без «переустановите Windows»."},{"id":"colleague","title":"Личное сообщение о канале — коллеге","text":"Привет! Я начал вести канал о своей работе — разборы по диагностике Fanuc. Вот один пост [ссылка], если интересно. Буду рад, если скажешь мнение или найдёшь неточность."},{"id":"review","title":"Запрос отзыва — коллеге или руководителю","text":"Привет, [Имя]! Я начал вести канал с разборами по диагностике ЧПУ Fanuc. Хочу, чтобы там были не только мои слова, но и мнение людей, с которыми я работал. Если у тебя есть 5 минут — ответь, пожалуйста, на два вопроса: (1) какая задача была и что я сделал; (2) что изменилось в итоге? Я оформлю короткий отзыв и покажу тебе перед публикацией. Если не готов — скажи прямо, всё в порядке."},{"id":"review_reminder","title":"Напоминание об отзыве","text":"Привет, [Имя], напоминаю про просьбу об отзыве. Если сейчас неудобно — просто скажи, и я не буду возвращаться к этому. Если удобнее коротко: достаточно пары фраз о том, что запомнилось в работе."},{"id":"service","title":"Первое сообщение сервисной компании / коллеге из отрасли","text":"Здравствуйте, [Имя]! Меня зовут Альберт, я наладчик и пусконаладчик ЧПУ Fanuc. Пишу небольшие разборы по диагностике — ладдер, параметры, макросы. Вы занимаетесь [направление]. Можете подсказать, какие случаи обычно вызывают больше всего вопросов? Хочу писать о том, что реально нужно людям, а не о том, что мне интересно самому. Если вам что-то из моих материалов будет полезно — с радостью поделюсь."},{"id":"manager","title":"Руководителю производства / владельцу цеха","text":"Добрый день, [Имя]! Меня зовут Альберт Сафиуллин, я работаю с ЧПУ Fanuc: наладка, пусконаладка, диагностика. Пишу разборы реальных случаев — вот один, [ссылка]. Сейчас я не ищу заказов в лоб: хочу понять, с какими задачами сталкиваются производства. Если у вас бывает, что станок встал, а разобраться некому, — напишите в двух словах, о каком случае речь. Посмотрю, смогу ли быть полезен."},{"id":"incoming","title":"Ответ на входящий вопрос «станок не работает»","text":"Здравствуйте! Чтобы не гадать, расскажите, пожалуйста: 1) что за станок и стойка (модель/версия, если знаете); 2) что происходит — код ошибки, когда, при каких условиях; 3) что менялось перед этим. По описанию дам направление, с чего начать проверку. Диагноз по интернету поставить нельзя — решения по конкретному станку принимайте только после проверки на месте."}],"rules":["Не называйте заказчика, завод, цех, серийные номера, номера деталей и чертежи.","Убирайте кадры, по которым вычисляется место: экраны с номерами, документы, пропуска, таблички.","Не публикуйте закрытые программы, параметры, схемы и коммерческую тайну.","Перед изменением параметров — резервная копия; примеры кода проверяйте на своей стойке.","Не ставьте диагноз по одному сообщению. Советуйте порядок проверки, а не «сделай так».","Не обещайте результатов, которых не можете гарантировать.","Сомневаетесь — обобщите или спросите того, кому можно показать текст."],"defaultStart":"2026-12-21","version":"1.0","channelNick":"channel_albert_safiullin","channelUrl":"https://max.ru/channel_albert_safiullin"};
+const KEY = 'safiullin_brand_plan_v1';
+const $ = (s, root=document) => root.querySelector(s);
+const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
+const pad = n => String(n).padStart(2,'0');
+
+function loadState(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (raw && typeof raw === 'object') return {start: raw.start || DATA.defaultStart, done: raw.done || {}, postsDone: raw.postsDone || {}, journal: raw.journal || ''};
+  } catch(e){}
+  return {start: DATA.defaultStart, done: {}, postsDone: {}, journal: ''};
+}
+let state = loadState();
+const savedView = ['today','plan','content','more'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'today';
+let ui = {view: savedView, openWeeks: new Set(), openPosts: new Set(), journalTimer: null};
+
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+function todayDate(){ const d = new Date(); d.setHours(0,0,0,0); return d; }
+function todayStr(){ const d = todayDate(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function parseDate(s){ const a = String(s).split('-').map(Number); return new Date(a[0], (a[1]||1)-1, a[2]||1); }
+function addDays(d,n){ const x = new Date(d); x.setDate(x.getDate()+n); return x; }
+function dayDiff(a,b){ return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()) - Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())) / 86400000); }
+function fmtDay(d, opts){ return new Intl.DateTimeFormat('ru-RU', opts || {day:'numeric', month:'long'}).format(d); }
+function dateRange(w){ const s = addDays(parseDate(state.start), (w-1)*7); const e = addDays(s,6); return fmtDay(s)+' — '+fmtDay(e); }
+function weekInfo(){
+  const t = todayDate(); const s = parseDate(state.start); const diff = dayDiff(s,t);
+  return {diff, before: diff < 0, after: diff > 89, current: Math.min(12, Math.max(1, Math.floor(diff/7)+1))};
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function listForWeek(w){ return DATA.tasks.filter(t => t.week === w); }
+function doneCount(){ return DATA.tasks.reduce((n,t)=>n+(state.done[t.id]?1:0),0); }
+function doneMinutes(){ return DATA.tasks.reduce((n,t)=>n+(state.done[t.id]?t.minutes:0),0); }
+function postsDoneCount(){ return DATA.posts.reduce((n,p)=>n+(state.postsDone[p.n]?1:0),0); }
+function nextTask(){ return DATA.tasks.find(t => !state.done[t.id]); }
+function getPost(n){ return DATA.posts.find(p => p.n === Number(n)); }
+function totalMinutes(){ return DATA.tasks.reduce((n,t)=>n+t.minutes,0); }
+
+function showToast(msg){
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(showToast.timer); showToast.timer = setTimeout(()=>el.classList.remove('show'), 2400);
+}
+
+function updateHeader(){
+  const done = doneCount();
+  $('#headerProgress').innerHTML = '<b>'+done+'</b>/'+DATA.tasks.length;
+  $('#globalProgress').style.width = (done / DATA.tasks.length * 100) + '%';
+  $$('.tab').forEach(a => a.setAttribute('aria-current', a.dataset.tab === ui.view ? 'page' : 'false'));
+}
+
+function taskHTML(t, opts){
+  const done = !!state.done[t.id];
+  const refs = (t.postRefs || []).map(n => '<button type="button" class="chip" data-open-post="'+n+'">Текст поста №'+n+'</button>').join('');
+  return '<article class="task '+(done?'done ':'')+(t.week === weekInfo().current ? 'urgent' : '')+'" id="task-'+t.id+'">' +
+    '<input class="task-check" type="checkbox" id="t'+t.id+'" data-task-check="'+t.id+'" '+(done?'checked':'')+' aria-label="Отметить задачу: '+esc(t.title)+'">' +
+    '<div class="body"><label class="task-title" for="t'+t.id+'">'+esc(t.title)+'</label>' +
+    '<span class="task-meta">'+t.minutes+' мин · '+esc(t.block)+'</span>' +
+    '<p class="task-text">'+esc(t.text)+'</p>' +
+    (t.hint ? '<div class="task-hint"><b>Подсказка.</b> '+esc(t.hint)+'</div>' : '') +
+    '<div class="task-result"><b>Результат:</b> '+esc(t.result)+'</div>' +
+    (refs ? '<div class="chips">'+refs+'</div>' : '') +
+    '</div></article>';
+}
+
+function renderToday(){
+  const wi = weekInfo();
+  if(ui.openWeeks.size === 0) ui.openWeeks.add(wi.current);
+  const week = DATA.weeks[wi.current-1];
+  const list = listForWeek(wi.current);
+  let status;
+  if(wi.before) status = 'Старт '+fmtDay(parseDate(state.start))+' · до старта '+Math.abs(wi.diff)+' дн.';
+  else if(wi.after) status = '90 дней завершены · можно подвести итоги в «Ещё»';
+  else status = 'День '+(wi.diff+1)+' из 90 · темп: 55–70 минут в неделю';
+  const nt = nextTask();
+  let nextHTML;
+  if(nt){
+    const refs = (nt.postRefs || []).map(n => '<button type="button" class="chip" data-open-post="'+n+'">Открыть текст поста №'+n+'</button>').join('');
+    nextHTML = '<article class="next-card">' +
+      '<div class="next-top"><span>Следующий шаг</span><span class="from">Неделя '+nt.week+' из 12'+(nt.week !== wi.current ? ' · из плана' : '')+'</span><span>'+nt.minutes+' мин</span></div>' +
+      '<h2>'+esc(nt.title)+'</h2>' +
+      '<p class="next-action">'+esc(nt.text)+'</p>' +
+      (nt.hint ? '<div class="next-hint"><b>Подсказка.</b> '+esc(nt.hint)+'</div>' : '') +
+      '<div class="next-result"><b>Результат:</b> '+esc(nt.result)+'</div>' +
+      '<div class="next-actions"><button type="button" class="btn btn-solid" data-task-done="'+nt.id+'">Отметить выполненной</button>' +
+      (refs ? refs : '') + '</div></article>';
+  } else {
+    nextHTML = '<div class="empty-ok"><b>Все 50 шагов отмечены.</b><br>Пора подвести итог: откройте «Ещё → Заметка», запишите решение на следующий цикл.</div>';
+  }
+  const remaining = list.filter(t => !state.done[t.id]).length;
+  const html = '<div class="view-head"><p class="kicker">Сегодня · '+fmtDay(todayDate(), {weekday:'long', day:'numeric', month:'long'})+'</p>' +
+    '<h1>Неделя '+wi.current+'</h1><p class="sub">'+status+'</p></div>' +
+    nextHTML +
+    '<div class="week-title-row"><h2>Задачи недели '+wi.current+'</h2><span>'+dateRange(wi.current)+'<br>'+esc(week.focus)+'</span></div>' +
+    '<p class="section-note">'+(remaining ? 'Осталось '+remaining+' из '+list.length+' · примерно '+list.filter(t=>!state.done[t.id]).reduce((n,t)=>n+t.minutes,0)+' мин' : 'Все задачи этой недели выполнены. Можно отдохнуть или открыть следующую.')+'</p>' +
+    list.map(taskHTML).join('') +
+    '<p class="bottom-info">Отмечайте шаги по мере выполнения. После перезагрузки страницы прогресс сохранится на этом устройстве.</p>';
+  $('#view-today').innerHTML = html;
+}
+
+function renderPlan(){
+  const wi = weekInfo();
+  if(ui.openWeeks.size === 0) ui.openWeeks.add(wi.current);
+  let html = '<div class="view-head"><h2>Весь план</h2><p>12 недель · '+DATA.tasks.length+' задач · '+Math.floor(totalMinutes()/60)+' ч '+String(totalMinutes()%60).padStart(2,'0')+' мин. Открывайте неделю и отмечайте шаги.</p></div>';
+  DATA.weeks.forEach(w => {
+    const list = listForWeek(w.n);
+    const done = list.filter(t=>state.done[t.id]).length;
+    const open = ui.openWeeks.has(w.n) ? ' open' : '';
+    html += '<details class="week" data-week="'+w.n+'"'+open+'><summary><div><div class="wk-num">Неделя '+w.n+'</div><span class="wk-range">'+dateRange(w.n)+'</span></div><div><div class="wk-focus">'+esc(w.focus)+'</div><span class="wk-count">'+done+' / '+list.length+' выполнено</span></div><span class="wk-toggle" aria-hidden="true">'+(open?'−':'+')+'</span></summary>' +
+      '<div class="week-body"><div class="week-meta"><span>'+list.reduce((n,t)=>n+t.minutes,0)+' мин по плану</span><span>'+(done===list.length ? 'Неделя закрыта ✓' : 'Осталось '+(list.length-done))+'</span></div>' +
+      list.map(taskHTML).join('') + '</div></details>';
+  });
+  html += '<p class="bottom-info">Время в задачах — ориентир. Если неделя не задалась, перенесите шаг, но не удаляйте неделю целиком. Следующий шаг всегда виден на вкладке «Сегодня».</p>';
+  $('#view-plan').innerHTML = html;
+}
+
+function renderContent(){
+  const done = postsDoneCount();
+  let html = '<div class="view-head"><h2>Контент</h2><p>15 готовых публикаций на 90 дней. Отметьте «Опубликовано» после выхода поста. Перед публикацией — строка «Перед публикацией».</p></div>' +
+    '<p class="section-note">Опубликовано '+done+' из '+DATA.posts.length+' · <a href="#plan" data-tab="plan">вернуться к задачам</a></p>';
+  DATA.posts.forEach(p => {
+    const published = !!state.postsDone[p.n];
+    const open = ui.openPosts.has(p.n) ? ' open' : '';
+    html += '<article class="card post-card" id="post-'+p.n+'">' +
+      '<div class="post-top"><span class="tag">№'+p.n+' · неделя '+p.week+'</span><span class="tag">'+esc(p.rubric)+'</span><span class="tag '+(p.type.indexOf('ядро')>=0?'y':'')+'">'+esc(p.type)+'</span></div>' +
+      '<h3>'+esc(p.title)+'</h3>' +
+      '<div class="pub-meta"><label class="pub-check"><input type="checkbox" data-post-check="'+p.n+'" '+(published?'checked':'')+'> Опубликовано</label><button type="button" class="linkbtn" data-open-week="'+p.week+'">Задачи этой недели →</button></div>' +
+      '<div class="pre-note"><b>Перед публикацией.</b> '+esc(p.task)+'</div>' +
+      '<div class="post-actions"><button type="button" class="btn btn-dark" data-copy-post="'+p.n+'">Копировать текст</button></div>' +
+    '<details class="post-text" data-post="'+p.n+'"'+open+'><summary>'+(open?'Свернуть текст поста':'Показать текст поста')+'</summary><div class="post-body">'+esc(p.text)+'</div></details>' +
+      '</article>';
+  });
+  html += '<p class="bottom-info">Текст копируется целиком. Публикуйте в MAX; в описании канала и в постах можно оставлять ссылку на сайт.</p>';
+  $('#view-content').innerHTML = html;
+}
+
+function renderMore(){
+  const done = doneCount(), minutes = doneMinutes(), percent = Math.round(done / DATA.tasks.length * 100);
+  const wi = weekInfo();
+  let html = '<div class="view-head"><h2>Ещё</h2><p>Прогресс, дата старта, шпаргалка MAX, шаблоны и резервная копия.</p></div>' +
+    '<div class="progress-block"><div class="pb-row"><span>Выполнено</span><b>'+percent+'%</b></div><div class="pb-track"><i style="width:'+percent+'%"></i></div>' +
+    '<div class="pb-small"><span>'+done+' из 50 задач</span><span>'+minutes+' из '+totalMinutes()+' минут</span><span>'+postsDoneCount()+' из 15 постов</span></div></div>' +
+    '<section class="more-card"><h3>Дата старта</h3><label class="field">От неё считаются недели и текущий день цикла.<input type="date" id="start-date" value="'+esc(state.start)+'"></label>' +
+    '<div class="action-row"><button type="button" class="btn btn-solid" id="start-today">Начать сегодня</button><span class="small" id="start-summary">День 90 — '+fmtDay(addDays(parseDate(state.start),89))+'</span></div></section>' +
+
+    '<div class="mini-head"><h3>Шпаргалка MAX</h3><p class="small">Коротко о создании и ведении канала. Полная версия — в файле «06_MAX/MAX_запуск_пошагово.pdf».</p></div>' + "\n<section class=\"more-card\">\n  <h3>MAX: создать канал</h3>\n  <ol class=\"steps-list\">\n    <li>Откройте MAX в веб-версии или приложении на Android. В приложении iOS публичный канал создать нельзя.</li>\n    <li>«Чаты» → «+» → «Создать канал». Название: «Альберт Сафиуллин | ЧПУ Fanuc». Аватар — <code>avatar_512.png</code>.</li>\n    <li>Тип — Публичный. Ник по шаблону <code>channel_…</code>. Проверьте свободный: <code>channel_albert_safiullin</code> или <code>channel_safiullin_cnc</code>.</li>\n    <li>Создайте канал → откройте его настройки → включите комментарии.</li>\n    <li>Опубликуйте пост №1 и выберите в меню поста «Закрепить».</li>\n    <li>Если в вашем клиенте доступна обложка — загрузите <code>cover_max_1280x512.png</code>. Если нет — аватара и описания достаточно.</li>\n  </ol>\n  <p class=\"tiny\">Публичный канал требует Цифрового ID. Создание — на Android, в веб- или десктоп-клиенте.</p>\n</section>\n<section class=\"more-card\">\n  <h3>Если Цифрового ID пока нет</h3>\n  <ol class=\"steps-list\">\n    <li>В MAX → «Чаты» → «+» → «Создать канал».</li>\n    <li>Название, описание, аватар, тип — Приватный. Получите ссылку-приглашение вида <code>https://max.ru/join/…</code>.</li>\n    <li>Распространяйте её: коллеги, сайт, VK, подпись на форуме. В поиске канал появится после перевода в публичный.</li>\n    <li>Оформите Цифровой ID в приложении MAX через Госуслуги: нужны подтверждённая учётная запись, паспорт РФ и биометрия.</li>\n    <li>Когда ID готов: настройки канала → «Тип канала и ссылка» → Публичный → введите ник. Старая ссылка-приглашение перестанет работать.</li>\n  </ol>\n</section>\n<section class=\"more-card\">\n  <h3>Публикация, закреп, статистика</h3>\n  <ul class=\"dash-list\">\n    <li><b>Пост.</b> Откройте канал → поле ввода → вставьте текст из вкладки «Контент». Кнопка отправки — справа.</li>\n    <li><b>Отложить.</b> Введите текст → зажмите кнопку отправки → «Запланировать пост» → дата и время. До 100 постов.</li>\n    <li><b>Закрепить.</b> Меню поста → «Закрепить». Доступно несколько закреплённых постов.</li>\n    <li><b>Статистика.</b> Настройки канала → «Статистика канала»: подписчики, просмотры, аудитория с уведомлениями.</li>\n    <li><b>Контакт.</b> В профиле MAX укажите имя «Альберт Сафиуллин | ЧПУ Fanuc» и ссылку на канал в описании.</li>\n  </ul>\n</section>\n<section class=\"more-card\">\n  <h3>Где приводить людей</h3>\n  <ul class=\"dash-list\">\n    <li><b>VK</b> — дублируйте посты в профиле/сообществе, ссылка на MAX в описании.</li>\n    <li><b>Форумы</b> — Chipmaker, CCCP3D: отвечайте по делу, 1–2 раза в неделю. Ссылка в подписи, не в каждом ответе.</li>\n    <li><b>Сайт-визитка</b> — опубликуйте после 2–4 постов; ссылка в описании канала.</li>\n    <li><b>Личные рекомендации</b> — 10 осмысленных контактов за 90 дней.</li>\n    <li><b>Поиск MAX</b> — канал ищется по нику, названию и описанию. Держите в названии и описании слова: ЧПУ, Fanuc, наладка, диагностика, макросы.</li>\n  </ul>\n</section>\n" +
+
+    '<div class="more-card"><h3>Шаблоны сообщений</h3><p class="small">Нажмите на заголовок, скопируйте текст и подставьте свои данные вместо [Имя], [ссылка], [направление].</p>' +
+    DATA.templates.map((t,i)=>'<details class="tpl" data-tpl="'+i+'"><summary>'+esc(t.title)+'</summary><div class="tpl-inner"><div class="tpl-text">'+esc(t.text)+'</div><button type="button" class="btn btn-solid" data-copy-template="'+i+'">Копировать</button></div></details>').join('') +
+    '</div>' +
+
+    '<div class="more-card"><h3>Безопасность публикаций</h3><ul class="rule-list">'+DATA.rules.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ul></div>' +
+
+    '<div class="more-card"><h3>Заметка и решение</h3><p class="small">Сюда записывайте итоги, что сработало, отзывы и решение на следующий цикл. Текст хранится в этом браузере.</p>' +
+    '<label class="field">Мои заметки<textarea id="journal" placeholder="Например: что сработало, какие темы зашли, что изменить в следующие 90 дней…">'+esc(state.journal)+'</textarea></label></div>' +
+
+    '<div class="more-card"><h3>Мои данные</h3><p class="small">Прогресс хранится только на этом устройстве. Сделайте резервную копию, если меняете телефон, браузер или адрес сайта.</p>' +
+    '<div class="action-row"><button type="button" class="btn" id="export-btn">Скачать резервную копию</button><label class="btn btn-ghost" style="border-color:#B7B2A6;color:var(--ink);cursor:pointer">Загрузить копию<input type="file" id="import-file" accept="application/json,.json" style="display:none"></label><button type="button" class="btn" id="reset-btn" style="color:var(--red);border-color:#D8B6A8">Сбросить</button></div>' +
+    '<p class="tiny">Сброс очистит отметки задач, публикаций и заметку. Резервная копия — файл .json; сохраните его в «Файлах» телефона.</p></div>' +
+
+    '<div class="more-card"><h3>Добавить на главный экран</h3><ul class="dash-list"><li><b>Android (Chrome):</b> меню ⋮ → «Установить приложение» или «Добавить на главный экран».</li><li><b>iPhone (Safari):</b> «Поделиться» → «На экран „Домой“».</li><li>После установки план открывается в полный экран и работает без интернета.</li><li>Чтобы это работало, файлы должны быть на HTTPS-хостинге (например, GitHub Pages или Netlify Drop). Инструкция — в файле README рядом с index.html.</li></ul></div>' +
+    '<p class="bottom-info">План 90 дней · версия '+DATA.version+' · Альберт Сафиуллин, ЧПУ Fanuc. Прогресс: localStorage. Никакой аналитики и внешних запросов.<br>Публичный канал: требуется Цифровой ID. Официальные справки: <a href="https://help.max.ru/help/channels/sozdanie_kanala/kak_sozdat_publichnyi_kanal_v_max" target="_blank" rel="noopener">создание канала</a> · <a href="https://help.max.ru/help/account/ciphrovoi_id/kak_sozdat_ciphrovoi_id_v_max" target="_blank" rel="noopener">Цифровой ID</a>.</p>';
+  $('#view-more').innerHTML = html;
+}
+
+function bindOpenState(){
+  $$('details.week').forEach(d => d.addEventListener('toggle', () => {
+    const w = Number(d.dataset.week); if(d.open) ui.openWeeks.add(w); else ui.openWeeks.delete(w);
+    const tg = d.querySelector('.wk-toggle'); if(tg) tg.textContent = d.open ? '−' : '+';
+  }));
+  $$('details.post-text').forEach(d => d.addEventListener('toggle', () => {
+    const n = Number(d.dataset.post); if(d.open) ui.openPosts.add(n); else ui.openPosts.delete(n);
+    const sm = d.querySelector('summary'); if(sm) sm.textContent = d.open ? 'Свернуть текст поста' : 'Показать текст поста';
+  }));
+}
+
+function render(keepScroll){
+  const y = window.scrollY;
+  const wi = weekInfo();
+  if(ui.openWeeks.size === 0) ui.openWeeks.add(wi.current);
+  $$('.view').forEach(v => { v.hidden = v.id !== 'view-' + ui.view; });
+  if(ui.view === 'today') renderToday();
+  else if(ui.view === 'plan') renderPlan();
+  else if(ui.view === 'content') renderContent();
+  else renderMore();
+  updateHeader();
+  bindOpenState();
+  if(keepScroll) requestAnimationFrame(()=>window.scrollTo(0,y));
+}
+
+function switchView(view, opts){
+  if(!['today','plan','content','more'].includes(view)) view = 'today';
+  ui.view = view;
+  history.replaceState(null, '', '#' + view);
+  render();
+  if(!(opts && opts.noScroll)) window.scrollTo(0,0);
+}
+
+function openPost(n){
+  ui.view = 'content'; ui.openPosts.add(Number(n));
+  history.replaceState(null, '', '#content'); render();
+  const el = document.getElementById('post-'+n);
+  if(el) setTimeout(()=>el.scrollIntoView({block:'start'}), 60);
+}
+
+function openWeek(n){
+  ui.view = 'plan'; ui.openWeeks.add(Number(n));
+  history.replaceState(null, '', '#plan'); render();
+  const el = document.querySelector('details.week[data-week="'+n+'"]');
+  if(el) { el.open = true; setTimeout(()=>el.scrollIntoView({block:'start'}), 60); }
+}
+
+function toggleTask(id, val){
+  if(val) state.done[id] = true; else delete state.done[id];
+  save(); render(true);
+  const t = DATA.tasks.find(x=>x.id===Number(id));
+  if(t) showToast(val ? 'Готово: '+t.title : 'Отмечено незавершённым: '+t.title);
+}
+
+function copyFallback(text){
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.focus(); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch(e) {}
+  ta.remove(); return ok;
+}
+function copyText(text, label){
+  const done = () => showToast(label || 'Текст скопирован');
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done).catch(()=>{ if(copyFallback(text)) done(); else showToast('Не удалось скопировать. Выделите текст вручную.'); }); }
+  else if(copyFallback(text)) done();
+  else showToast('Не удалось скопировать. Выделите текст вручную.');
+}
+
+function exportBackup(){
+  const payload = {app:'safiullin-brand-plan', version:DATA.version, exportedAt:new Date().toISOString(), start:state.start, done:state.done, postsDone:state.postsDone, journal:state.journal};
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'план-90-дней-копия-'+todayStr()+'.json'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1500); showToast('Резервная копия сохранена в «Загрузки»');
+}
+
+$('#main').addEventListener('change', e => {
+  const t = e.target;
+  if(t.matches('[data-task-check]')) { toggleTask(t.dataset.taskCheck, t.checked); return; }
+  if(t.matches('[data-post-check]')) { const n = Number(t.dataset.postCheck); if(t.checked) state.postsDone[n]=true; else delete state.postsDone[n]; save(); render(true); showToast(t.checked ? 'Пост №'+n+' отмечен опубликованным' : 'Отметка снята'); return; }
+  if(t.id === 'start-date' && t.value) { state.start = t.value; save(); ui.openWeeks.clear(); ui.openWeeks.add(weekInfo().current); render(true); showToast('Дата старта: '+fmtDay(parseDate(state.start))); return; }
+  if(t.id === 'import-file' && t.files && t.files[0]) {
+    const fr = new FileReader();
+    fr.onload = () => { try { const d = JSON.parse(String(fr.result)); if(!d || typeof d !== 'object' || typeof d.done !== 'object') throw new Error('bad'); state = {start: d.start || DATA.defaultStart, done: d.done || {}, postsDone: d.postsDone || {}, journal: d.journal || ''}; save(); ui.openWeeks.clear(); render(); showToast('Копия загружена'); } catch(err) { showToast('Не удалось прочитать файл копии'); } };
+    fr.readAsText(t.files[0]); return;
+  }
+});
+
+$('#main').addEventListener('input', e => {
+  if(e.target.id === 'journal'){ state.journal = e.target.value; clearTimeout(ui.journalTimer); ui.journalTimer = setTimeout(save, 300); }
+});
+
+$('#main').addEventListener('click', e => {
+  const btn = e.target.closest('button, [data-tab]');
+  if(!btn) return;
+  if(btn.dataset.tab){ e.preventDefault(); switchView(btn.dataset.tab); return; }
+  if(btn.dataset.taskDone){ toggleTask(btn.dataset.taskDone, true); return; }
+  if(btn.dataset.openPost){ openPost(btn.dataset.openPost); return; }
+  if(btn.dataset.openWeek){ openWeek(btn.dataset.openWeek); return; }
+  if(btn.dataset.copyPost){ const p = getPost(btn.dataset.copyPost); if(p){ copyText(p.text, 'Текст поста №'+p.n+' скопирован'); } return; }
+  if(btn.dataset.copyTemplate !== undefined){ const t = DATA.templates[Number(btn.dataset.copyTemplate)]; if(t) copyText(t.text, 'Шаблон скопирован'); return; }
+  if(btn.id === 'start-today'){ state.start = todayStr(); save(); ui.openWeeks.clear(); ui.openWeeks.add(weekInfo().current); render(); showToast('Старт перенесён на сегодня'); return; }
+  if(btn.id === 'export-btn'){ exportBackup(); return; }
+  if(btn.id === 'reset-btn'){ if(confirm('Сбросить весь прогресс и заметки? Это действие нельзя отменить.')){ try{localStorage.removeItem(KEY);}catch(err){} state = {start:DATA.defaultStart,done:{},postsDone:{},journal:''}; ui.openWeeks.clear(); render(); showToast('Прогресс сброшен'); } return; }
+});
+
+$$('.tab, [data-tab]').forEach(a => { if(a.closest('#main')) return; a.addEventListener('click', e => { e.preventDefault(); switchView(a.dataset.tab); }); });
+window.addEventListener('hashchange', () => {
+  const v = location.hash.slice(1);
+  if(['today','plan','content','more'].includes(v) && v !== ui.view) switchView(v);
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  if(!location.hash) history.replaceState(null, '', '#' + savedView);
+});
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  const registerSW = () => { navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW registration failed', err)); };
+  if (document.readyState === 'complete') registerSW(); else window.addEventListener('load', registerSW);
+}
+// старт
+render();
+</script>
+</body>
+</html>
